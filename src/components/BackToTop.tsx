@@ -35,7 +35,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white border border-neutral-200 dark:border-neutral-800 hover:border-[#FE5201] dark:hover:border-[#FE5201] hover:text-[#FE5201] dark:hover:text-[#FF6B2B] shadow-lg hover:shadow-xl transition-colors duration-300 group focus:outline-none cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-white text-slate-900 border border-slate-200/80 hover:border-indigo-200 hover:text-indigo-600 shadow-lg hover:shadow-xl transition-colors duration-300 group focus:outline-none cursor-pointer"
           aria-label="Back to top"
         >
           <ArrowUp className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-1" />

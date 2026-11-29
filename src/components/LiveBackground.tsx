@@ -47,10 +47,10 @@ export default function LiveBackground({ isDark }: LiveBackgroundProps) {
       draw(c: CanvasRenderingContext2D, darkTheme: boolean) {
         c.beginPath();
         c.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        // Soft ambient brand-orange dots
+        // Soft ambient dots
         c.fillStyle = darkTheme
-          ? "rgba(254, 82, 1, 0.18)"
-          : "rgba(254, 82, 1, 0.10)";
+          ? "rgba(129, 140, 248, 0.15)" // Indigo-400 with opacity in dark
+          : "rgba(99, 102, 241, 0.08)";  // Indigo-500 with lower opacity in light
         c.fill();
       }
     }
@@ -83,11 +83,11 @@ export default function LiveBackground({ isDark }: LiveBackgroundProps) {
       );
 
       if (isDark) {
-        gradient.addColorStop(0, "rgba(20, 18, 17, 0.96)"); // Subtle warm carbon
-        gradient.addColorStop(1, "rgba(9, 9, 11, 1)");      // Deep neutral obsidian
+        gradient.addColorStop(0, "rgba(15, 23, 42, 0.95)"); // Deep Slate-900
+        gradient.addColorStop(1, "rgba(2, 6, 23, 1)");      // Very Deep Slate-950
       } else {
-        gradient.addColorStop(0, "rgba(255, 255, 255, 0.95)"); // Pure crisp white
-        gradient.addColorStop(1, "rgba(247, 247, 248, 1)");    // Soft neutral canvas
+        gradient.addColorStop(0, "rgba(248, 250, 252, 0.9)"); // Slate-50
+        gradient.addColorStop(1, "rgba(241, 245, 249, 1)");   // Slate-100
       }
 
       ctx.fillStyle = gradient;
@@ -108,13 +108,13 @@ export default function LiveBackground({ isDark }: LiveBackgroundProps) {
 
           // Only connect nearby particles
           if (dist < 180) {
-            const alpha = (1 - dist / 180) * (isDark ? 0.08 : 0.045);
+            const alpha = (1 - dist / 180) * (isDark ? 0.08 : 0.04);
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.strokeStyle = isDark
-              ? `rgba(254, 82, 1, ${alpha})`
-              : `rgba(254, 82, 1, ${alpha})`;
+              ? `rgba(99, 102, 241, ${alpha})` // Soft Indigo lines in dark mode
+              : `rgba(79, 70, 229, ${alpha})`;  // Soft Indigo-600 lines in light mode
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

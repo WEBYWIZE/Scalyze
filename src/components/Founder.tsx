@@ -247,18 +247,18 @@ export default function Founder({ onOpenChat }: FounderProps) {
               <div className="space-y-3 text-xs text-slate-600 dark:text-slate-400 font-sans">
                 <div className="flex items-start gap-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-300 min-w-16">Address:</span>
-                  <span className="leading-snug">MAHARANA PRATAP PARK KE PAAS, PREM NAGAR, JHANSI 284003, UP, India</span>
+                  <span className="leading-snug">thakur baba temple gadiya gaon Prem Nagar Thana Nagra Jhansi 284003, UP, India</span>
                 </div>
                 
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-300 min-w-16">Email:</span>
-                  <a href="mailto:scalyze.marketing@gmail.com" className="text-indigo-600 dark:text-indigo-400 hover:underline">scalyze.marketing@gmail.com</a>
+                  <a href="mailto:hello@scalyze.in" className="text-indigo-600 dark:text-indigo-400 hover:underline">hello@scalyze.in</a>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-300 min-w-16">Hotline:</span>
-                  <a href="https://wa.me/918112746307" target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-slate-900 dark:text-white hover:text-indigo-500">
-                    +91 81127 46307
+                  <a href="https://wa.me/919519210472" target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-slate-900 dark:text-white hover:text-indigo-500">
+                    +91 95192 10472
                   </a>
                 </div>
               </div>
