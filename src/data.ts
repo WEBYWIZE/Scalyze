@@ -7,54 +7,54 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: "Paid Ads Management",
     description: "Maximize ROI with data-driven ads across Meta, Google, and other platforms.",
     iconName: "Target",
-    color: "#7C3AED", // violet-600
-    bgColor: "bg-purple-50",
-    borderColor: "border-purple-100",
+    color: "#FE5201",
+    bgColor: "bg-orange-50",
+    borderColor: "border-orange-200/70",
   },
   {
     id: "service-2",
     title: "WhatsApp Automation & API",
     description: "Automate chats, broadcast updates, and capture leads instantly on WhatsApp.",
     iconName: "MessageSquare",
-    color: "#2563EB", // blue-600
-    bgColor: "bg-blue-50",
-    borderColor: "border-blue-100",
+    color: "#EA580C",
+    bgColor: "bg-orange-50",
+    borderColor: "border-orange-200/70",
   },
   {
     id: "service-3",
     title: "Meta Verified Agency Account",
     description: "Rent premium agency accounts with unlimited spend, direct line support, and high trust score.",
     iconName: "ShieldCheck",
-    color: "#10B981", // emerald-500
-    bgColor: "bg-emerald-50",
-    borderColor: "border-emerald-100",
+    color: "#F97316",
+    bgColor: "bg-amber-50",
+    borderColor: "border-amber-200/70",
   },
   {
     id: "service-4",
     title: "Landing Page Optimization",
     description: "High-converting landing pages designed to drive action.",
     iconName: "Layout",
-    color: "#EA580C", // orange-600
+    color: "#FE5201",
     bgColor: "bg-orange-50",
-    borderColor: "border-orange-100",
+    borderColor: "border-orange-200/70",
   },
   {
     id: "service-5",
     title: "E-commerce Management",
     description: "End-to-end Shopify setup, inventory integration, conversion rate optimization, and complete store management.",
     iconName: "ShoppingCart",
-    color: "#3B82F6", // blue-500
-    bgColor: "bg-indigo-50",
-    borderColor: "border-indigo-100",
+    color: "#D94300",
+    bgColor: "bg-orange-50",
+    borderColor: "border-orange-200/70",
   },
   {
     id: "service-6",
     title: "Creative Strategy",
     description: "Scroll-stopping creatives that attract, engage, and convert.",
     iconName: "Lightbulb",
-    color: "#D97706", // amber-600
+    color: "#F59E0B",
     bgColor: "bg-amber-50",
-    borderColor: "border-amber-100",
+    borderColor: "border-amber-200/70",
   },
 ];
 
@@ -64,28 +64,28 @@ export const METRICS_DATA: MetricItem[] = [
     value: "100+",
     label: "Brands Scaled",
     iconName: "Award",
-    color: "text-purple-600",
+    color: "text-[#FE5201]",
   },
   {
     id: "metric-2",
     value: "₹50Cr+",
     label: "Ad Spend Managed",
     iconName: "IndianRupee",
-    color: "text-blue-600",
+    color: "text-orange-600",
   },
   {
     id: "metric-3",
     value: "300%",
     label: "Average ROI Delivered",
     iconName: "TrendingUp",
-    color: "text-emerald-600",
+    color: "text-amber-600",
   },
   {
     id: "metric-4",
     value: "98%",
     label: "Client Satisfaction",
     iconName: "Smile",
-    color: "text-amber-600",
+    color: "text-[#FE5201]",
   },
 ];
 
@@ -97,7 +97,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     title: "Increase in ROAS",
     subtitle: "With Meta Ads & Creative Strategy",
     image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=600&auto=format&fit=crop",
-    gradient: "from-purple-500/10 to-indigo-500/10",
+    gradient: "from-orange-500/10 to-amber-500/10",
   },
   {
     id: "case-2",
@@ -106,7 +106,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     title: "Growth in Leads",
     subtitle: "Through Google & Meta Ads",
     image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop",
-    gradient: "from-blue-500/10 to-indigo-500/10",
+    gradient: "from-orange-500/10 to-neutral-500/10",
   },
   {
     id: "case-3",
@@ -115,7 +115,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     title: "Increase in Signups",
     subtitle: "With Performance Campaigns",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop",
-    gradient: "from-emerald-500/10 to-teal-500/10",
+    gradient: "from-amber-500/10 to-orange-500/10",
   },
 ];
 

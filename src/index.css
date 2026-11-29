@@ -1,27 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-brand-purple: #7C3AED;
-  --color-brand-blue: #2563EB;
-  --color-brand-dark: #0F172A;
-  --color-brand-light-purple: #F5F3FF;
+  --color-brand: #FE5201;
+  --color-brand-hover: #E04700;
+  --color-brand-light: #FF6B2B;
+  --color-brand-soft: #FFF3ED;
+  --color-brand-gray: #868687;
+  --color-brand-dark: #0A0A0B;
 }
 
 @layer utilities {
   .glass {
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.55);
   }
 
   .glass-dark {
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(16, 16, 18, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -34,23 +37,21 @@
   }
 }
 
-@variant dark (&:where(.dark, .dark *));
-
 html {
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
-  color: #1E293B;
-  background-color: #FAFAFC;
+  color: #171717;
+  background-color: #FAFAFA;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .dark body {
-  color: #F8FAFC;
-  background-color: #0B0F19; /* High-end dark theme background */
+  color: #FAFAFA;
+  background-color: #09090B;
 }
 
 /* Custom scrollbar */
@@ -58,12 +59,18 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #F4F4F5;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #111113;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #D4D4D8;
   border-radius: 4px;
 }
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272A;
+}
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #FE5201;
 }

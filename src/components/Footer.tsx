@@ -269,7 +269,7 @@ export default function Footer() {
                       <section className="space-y-2">
                         <h4 className="font-bold text-white text-base">5. Contacting Us</h4>
                         <p>
-                          For any concerns regarding this privacy policy or to request data deletion, please contact our support desk directly via WhatsApp at <span className="text-white font-medium font-mono">+91 95192 10472</span>.
+                          For any concerns regarding this privacy policy or to request data deletion, please contact our support desk directly via WhatsApp at <span className="text-white font-medium font-mono">+91 81127 46307</span>.
                         </p>
                       </section>
                     </>
@@ -308,7 +308,7 @@ export default function Footer() {
                       <section className="space-y-2">
                         <h4 className="font-bold text-white text-base">5. Termination & Queries</h4>
                         <p>
-                          Both parties retain the right to terminate active consulting agreements subject to standard notice periods specified in separate service contracts. For any clarifications, write to us or message our desk at <span className="text-white font-medium font-mono">+91 95192 10472</span>.
+                          Both parties retain the right to terminate active consulting agreements subject to standard notice periods specified in separate service contracts. For any clarifications, write to us or message our desk at <span className="text-white font-medium font-mono">+91 81127 46307</span>.
                         </p>
                       </section>
                     </>
@@ -393,12 +393,12 @@ export default function Footer() {
                           <div>
                             <p className="text-xs text-slate-400 font-sans">Official WhatsApp & Phone</p>
                             <a 
-                              href="https://wa.me/919519210472?text=Hi%20Scalyze,%20I'm%20interested%20in%20your%20performance%20marketing%20services!" 
+                              href="https://wa.me/918112746307?text=Hi%20Scalyze,%20I'm%20interested%20in%20your%20performance%20marketing%20services!" 
                               target="_blank" 
                               rel="noopener noreferrer" 
                               className="text-sm font-bold text-white hover:text-indigo-400 transition-colors font-mono"
                             >
-                              +91 95192 10472
+                              +91 81127 46307
                             </a>
                           </div>
                         </div>
@@ -408,10 +408,10 @@ export default function Footer() {
                           <div>
                             <p className="text-xs text-slate-400 font-sans">Official Email Support</p>
                             <a 
-                              href="mailto:hello@scalyze.in" 
+                              href="mailto:scalyze.marketing@gmail.com" 
                               className="text-sm font-bold text-white hover:text-emerald-400 transition-colors"
                             >
-                              hello@scalyze.in
+                              scalyze.marketing@gmail.com
                             </a>
                           </div>
                         </div>
@@ -421,7 +421,7 @@ export default function Footer() {
                           <div>
                             <p className="text-xs text-slate-400 font-sans">Corporate Location</p>
                             <p className="text-sm font-bold text-white">
-                              thakur baba temple gadiya gaon Prem Nagar Thana Nagra Jhansi 284003, India
+                              MAHARANA PRATAP PARK KE PAAS, PREM NAGAR, JHANSI 284003, UP, India
                             </p>
                           </div>
                         </div>
