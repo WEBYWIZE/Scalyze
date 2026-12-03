@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Quote, ChevronLeft, ChevronRight, Play, Pause, Sparkles } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 interface TestimonialItem {
@@ -72,8 +72,8 @@ const INDIAN_TESTIMONIALS: TestimonialItem[] = [
 export default function Testimonial() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [direction, setDirection] = useState(0); // -1 for left, 1 for right
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [direction, setDirection] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const slideNext = () => {
     setDirection(1);
@@ -95,8 +95,8 @@ export default function Testimonial() {
       timerRef.current = setInterval(() => {
         slideNext();
       }, 5000);
-    } else {
-      if (timerRef.current) clearInterval(timerRef.current);
+    } else if (timerRef.current) {
+      clearInterval(timerRef.current);
     }
 
     return () => {
@@ -108,7 +108,7 @@ export default function Testimonial() {
 
   const variants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 100 : -100,
+      x: dir > 0 ? 60 : -60,
       opacity: 0,
     }),
     center: {
@@ -116,44 +116,41 @@ export default function Testimonial() {
       opacity: 1,
     },
     exit: (dir: number) => ({
-      x: dir < 0 ? 100 : -100,
+      x: dir < 0 ? 60 : -60,
       opacity: 0,
     }),
   };
 
   return (
-    <section id="reviews" className="py-20 bg-slate-950 text-white relative overflow-hidden">
-      {/* Delicate background grids & glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(99,102,241,0.06),transparent_50%)] pointer-events-none" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" />
-      
+    <section
+      id="reviews"
+      className="py-16 sm:py-22 bg-[#0D152E] dark:bg-[#0B132B]/92 text-white relative overflow-hidden border-y border-white/10 dark:border-slate-800/90"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_115%,rgba(26,75,255,0.24),transparent_58%)] pointer-events-none" />
+
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header Section */}
-        <div className="text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
-            <Sparkles className="w-3 h-3 animate-pulse" />
+        <div className="text-center space-y-2.5 sm:space-y-3 mb-9 sm:mb-12">
+          <p className="text-xs font-bold text-[#60A5FA] tracking-wide">
             Client Success
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Loved by Fast-Growing Indian Brands
+          </p>
+          <h2
+            className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight"
+            style={{ textWrap: "balance" }}
+          >
+            Trusted by Fast-Growing Indian Brands
           </h2>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
-            See how small and medium businesses scale profitably with our direct, founder-led growth systems.
+          <p className="text-sm text-slate-300 max-w-lg mx-auto">
+            See how D2C brands, SaaS teams, and founders scale profitably with our direct performance systems.
           </p>
         </div>
 
         {/* Carousel Block */}
-        <div 
-          className="relative rounded-3xl bg-slate-900/40 border border-slate-900 p-6 sm:p-10 lg:p-12 shadow-xl overflow-hidden min-h-[380px] sm:min-h-[320px] flex flex-col justify-between"
+        <div
+          className="relative rounded-2xl bg-white/[0.05] dark:bg-[#111C3D]/70 border border-white/12 p-5 sm:p-10 lg:p-12 overflow-hidden min-h-[300px] sm:min-h-[300px] flex flex-col justify-between"
           onMouseEnter={() => setIsPlaying(false)}
           onMouseLeave={() => setIsPlaying(true)}
         >
-          {/* Subtle animated pattern inside slide card */}
-          <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-indigo-500/[0.02] blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-emerald-500/[0.01] blur-3xl" />
-
-          {/* Slide Content using AnimatePresence */}
           <div className="relative flex-grow flex items-center">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
@@ -163,100 +160,106 @@ export default function Testimonial() {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
                 className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center w-full"
               >
                 {/* Left Text Block */}
-                <div className="md:col-span-8 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                      <Quote className="w-3.5 h-3.5 fill-current" />
-                    </div>
-                    <span className="text-[10px] font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/5 px-2 py-0.5 rounded-md border border-indigo-500/10">
-                      {active.niche}
-                    </span>
+                <div className="md:col-span-8 space-y-4 sm:space-y-5">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#60A5FA]">
+                    <Quote className="w-4 h-4 fill-current shrink-0" />
+                    <span>{active.niche}</span>
+                    <span aria-hidden="true" className="text-slate-500">·</span>
+                    <span className="text-slate-300">Verified Client</span>
                   </div>
 
-                  <blockquote className="text-sm sm:text-base md:text-lg font-medium text-slate-200 leading-relaxed font-sans italic">
-                    "{active.quote}"
+                  <blockquote className="text-[15px] sm:text-lg md:text-xl font-medium text-slate-100 leading-relaxed">
+                    “{active.quote}”
                   </blockquote>
 
-                  <div className="pt-2">
-                    <h4 className="font-display text-sm font-bold text-white flex items-center gap-1.5">
-                      {active.author}
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      <span className="text-[10px] font-normal text-emerald-400 tracking-wide uppercase">Verified Partner</span>
-                    </h4>
-                    <p className="text-[11px] text-slate-400">
-                      {active.role}, <span className="text-indigo-300 font-semibold">{active.company}</span>
-                    </p>
+                  {/* Mobile Compact Author Row + Desktop Text */}
+                  <div className="pt-1 flex items-center gap-3.5">
+                    <div className="md:hidden w-12 h-12 rounded-xl overflow-hidden border border-white/20 bg-[#131F42] shrink-0">
+                      <img
+                        src={active.avatar}
+                        alt={active.author}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-display text-base font-bold text-white">
+                        {active.author}
+                      </h4>
+                      <p className="text-xs text-slate-300 mt-0.5">
+                        {active.role}, <span className="text-sky-300 font-semibold">{active.company}</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                {/* Right Image Block */}
-                <div className="md:col-span-4 flex justify-center md:justify-end">
-                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-xl border border-slate-800 bg-slate-950">
+                {/* Desktop Right Portrait */}
+                <div className="hidden md:flex md:col-span-4 justify-end">
+                  <div className="relative w-44 h-44 rounded-2xl overflow-hidden border border-white/15 bg-[#131F42]">
                     <img
                       src={active.avatar}
                       alt={active.author}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center filter saturate-[1.05]"
+                      className="w-full h-full object-cover object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D152E]/40 via-transparent to-transparent" />
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Interaction & Control Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 pt-6 border-t border-slate-900 z-20">
-            {/* Pagination dots & micro-indicators */}
-            <div className="flex items-center gap-2">
+          {/* Controls */}
+          <div className="flex items-center justify-between gap-3 mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/12 z-20">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {INDIAN_TESTIMONIALS.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => goToSlide(idx)}
-                  className="group relative py-2 px-1 focus:outline-none"
-                  aria-label={`Go to slide ${idx + 1}`}
+                  className="group relative py-2.5 px-1 focus:outline-none cursor-pointer"
+                  aria-label={`Go to testimonial ${idx + 1}`}
                 >
-                  <span className={`block h-1.5 rounded-full transition-all duration-300 ${idx === activeIndex ? "w-6 bg-indigo-500" : "w-1.5 bg-slate-800 group-hover:bg-slate-700"}`} />
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-200 ${
+                      idx === activeIndex ? "w-6 sm:w-7 bg-[#4F7BFF]" : "w-2 bg-slate-600 group-hover:bg-slate-400"
+                    }`}
+                  />
                 </button>
               ))}
             </div>
 
-            {/* Directional Arrows & Play State Controls */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="w-7 h-7 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/30 flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
+                className="w-10 h-10 rounded-full border border-white/15 hover:border-[#60A5FA] bg-white/[0.06] flex items-center justify-center text-slate-200 hover:text-white transition-colors cursor-pointer"
                 title={isPlaying ? "Pause Autoplay" : "Play Autoplay"}
+                aria-label={isPlaying ? "Pause Autoplay" : "Play Autoplay"}
               >
-                {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
-              
-              <div className="h-4 w-px bg-slate-800" />
 
               <button
                 onClick={slidePrev}
-                className="w-7 h-7 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/30 flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
-                aria-label="Previous Slide"
+                className="w-10 h-10 rounded-full border border-white/15 hover:border-[#60A5FA] bg-white/[0.06] flex items-center justify-center text-slate-200 hover:text-white transition-colors cursor-pointer"
+                aria-label="Previous Testimonial"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              
+
               <button
                 onClick={slideNext}
-                className="w-7 h-7 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/30 flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
-                aria-label="Next Slide"
+                className="w-10 h-10 rounded-full border border-white/15 hover:border-[#60A5FA] bg-white/[0.06] flex items-center justify-center text-slate-200 hover:text-white transition-colors cursor-pointer"
+                aria-label="Next Testimonial"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

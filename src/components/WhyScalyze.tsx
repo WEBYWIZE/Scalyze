@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { CheckCircle2, UserCheck, Heart, Zap, Sparkles, TrendingUp } from "lucide-react";
+import { CheckCircle2, UserCheck, Heart, Zap, TrendingUp } from "lucide-react";
 import { motion, useInView } from "motion/react";
 
 interface AnimatedCountProps {
@@ -15,12 +15,11 @@ function AnimatedCount({ target, suffix = "" }: AnimatedCountProps) {
   useEffect(() => {
     if (!isInView) return;
 
-    let start = 0;
     const end = target;
-    if (start === end) return;
+    if (end === 0) return;
 
-    const totalDuration = 1000; // duration of animation in ms
-    const steps = 30; // number of increments
+    const totalDuration = 950;
+    const steps = 30;
     const incrementTime = totalDuration / steps;
     const stepValue = end / steps;
 
@@ -39,8 +38,9 @@ function AnimatedCount({ target, suffix = "" }: AnimatedCountProps) {
   }, [isInView, target]);
 
   return (
-    <span ref={ref} className="font-display text-2xl font-black text-white tracking-tight">
-      {count}{suffix}
+    <span ref={ref} className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight tabular-nums">
+      {count}
+      {suffix}
     </span>
   );
 }
@@ -49,11 +49,11 @@ export default function WhyScalyze() {
   const checklist = [
     {
       title: "Founder-Led Collaboration",
-      desc: "Work directly with core growth experts, not junior account managers.",
+      desc: "Work directly with senior growth architects, never junior account managers.",
     },
     {
       title: "No Long-Term Lock-ins",
-      desc: "Flexible month-to-month arrangements built purely on trust.",
+      desc: "Flexible month-to-month partnerships backed by transparent attribution.",
     },
   ];
 
@@ -65,133 +65,119 @@ export default function WhyScalyze() {
       label: "Founder Focus",
       desc: "Direct WhatsApp & Slack support",
       icon: UserCheck,
-      color: "text-indigo-400 border-indigo-500/20 bg-indigo-500/5",
     },
     {
       id: "m2",
       target: 40,
       suffix: "%+",
       label: "Revenue Lift",
-      desc: "For local & D2C brands",
+      desc: "Across D2C & B2B growth clients",
       icon: TrendingUp,
-      color: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5",
     },
     {
       id: "m3",
       target: 94,
       suffix: "%",
       label: "Client Retention",
-      desc: "Long-term relationships",
+      desc: "Multi-quarter growth partnerships",
       icon: Heart,
-      color: "text-rose-400 border-rose-500/20 bg-rose-500/5",
     },
     {
       id: "m4",
       target: 24,
       suffix: "-Hr",
       label: "Rapid Execution",
-      desc: "Instant strategy adjustments",
+      desc: "Daily bid & creative iterations",
       icon: Zap,
-      color: "text-amber-400 border-amber-500/20 bg-amber-500/5",
     },
   ];
 
   return (
-    <section id="why-scalyze" className="py-14 bg-slate-950 text-white relative overflow-hidden">
-      {/* Decorative subtle gradients */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(99,102,241,0.04),transparent_40%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_85%,rgba(16,185,129,0.03),transparent_40%)] pointer-events-none" />
-      
-      {/* Delicate horizontal separators */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-slate-900" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-slate-900" />
+    <section
+      id="why-scalyze"
+      className="py-14 sm:py-20 bg-[#0D152E] dark:bg-[#0B132B]/92 text-white relative overflow-hidden border-y border-white/10 dark:border-slate-800/90"
+    >
+      {/* Subtle electric blue radial light */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(26,75,255,0.24),transparent_48%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_85%,rgba(56,189,248,0.12),transparent_48%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Column: Direct and Compact Messaging */}
-          <div className="lg:col-span-5 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="space-y-2.5"
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45 }}
+              className="space-y-2.5 sm:space-y-3"
             >
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/15 text-[10px] font-bold text-indigo-300 uppercase tracking-wider w-fit">
-                <Sparkles className="w-3 h-3" />
-                Boutique Approach
-              </div>
-              
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-                Direct Growth.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">
+              <p className="text-xs font-bold text-[#60A5FA] tracking-wide">
+                Why Scalyze
+              </p>
+
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.14] sm:leading-[1.12]">
+                Direct Growth.
+                <span className="block text-[#60A5FA] mt-0.5">
                   Zero Bureaucracy.
                 </span>
               </h2>
-              
-              <p className="text-xs text-slate-400 font-sans leading-relaxed max-w-sm">
-                No bloated teams or agency fluff. We partner directly with small & medium businesses to drive transparent, high-converting results.
+
+              <p className="text-sm text-slate-300 leading-relaxed max-w-md">
+                No bloated layers or agency fluff. We partner directly with ambitious businesses to engineer predictable, high-converting acquisition systems.
               </p>
             </motion.div>
 
-            {/* Structured Compact Checklist */}
+            {/* Checklist */}
             <div className="space-y-3 pt-1">
               {checklist.map((item, index) => (
-                <motion.div
+                <div
                   key={index}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/20 border border-slate-900 hover:border-slate-800/60 transition-all duration-300"
+                  className="flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-white/[0.05] border border-white/12"
                 >
-                  <div className="flex-shrink-0 w-5 h-5 rounded bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
-                    <CheckCircle2 className="w-3 h-3 stroke-[2.5]" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-lg bg-[#1A4BFF]/25 border border-[#60A5FA]/40 flex items-center justify-center text-[#60A5FA] mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">
+                    <h3 className="text-sm font-bold text-white">
                       {item.title}
-                    </h4>
-                    <p className="text-[11px] text-slate-400 leading-normal">
+                    </h3>
+                    <p className="text-xs text-slate-300 leading-relaxed mt-0.5">
                       {item.desc}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Sleek Boutique Metrics (Ultra-Clean Grid) */}
+          {/* Right Column: Metrics Grid (2x2 on mobile and up) */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {boutiqueMetrics.map((metric, index) => {
                 const IconComp = metric.icon;
-                
+
                 return (
                   <motion.div
                     key={metric.id}
-                    initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    whileHover={{ y: -2 }}
-                    className="relative p-4 rounded-xl bg-slate-900/30 border border-slate-900 hover:border-slate-800/80 hover:bg-slate-900/50 transition-all duration-300 group"
+                    className="p-4 sm:p-6 rounded-2xl bg-white/[0.05] border border-white/12 hover:border-[#60A5FA]/50 hover:bg-white/[0.08] transition-all duration-200 flex flex-col justify-between"
                   >
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className={`w-6 h-6 rounded border flex items-center justify-center ${metric.color}`}>
-                        <IconComp className="w-3 h-3" />
-                      </div>
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider group-hover:text-slate-300 transition-colors">
+                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                      <span className="text-[11px] sm:text-xs font-semibold text-slate-200 leading-snug">
                         {metric.label}
                       </span>
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#1A4BFF]/25 border border-[#60A5FA]/35 flex items-center justify-center text-[#60A5FA] shrink-0">
+                        <IconComp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      </div>
                     </div>
 
-                    <div className="space-y-0.5">
-                      <div className="flex items-baseline gap-1.5">
-                        <AnimatedCount target={metric.target} suffix={metric.suffix} />
-                      </div>
-                      <p className="text-[10px] text-slate-400 leading-normal font-sans">
+                    <div className="space-y-1">
+                      <AnimatedCount target={metric.target} suffix={metric.suffix} />
+                      <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                         {metric.desc}
                       </p>
                     </div>
@@ -200,7 +186,6 @@ export default function WhyScalyze() {
               })}
             </div>
           </div>
-
         </div>
       </div>
     </section>

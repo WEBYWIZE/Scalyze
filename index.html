@@ -1,15 +1,37 @@
 <!doctype html>
-<html lang="en" class="dark" style="background-color: #020617;">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="facebook-domain-verification" content="yqkbskf0bss98axtksjbj1ld8qglc2" />
+    <meta name="theme-color" content="#F7F9FF" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Scalyze - Performance Marketing Agency</title>
+    <title>Scalyze — Performance Marketing Agency</title>
+    <meta name="description" content="Scalyze is a performance marketing agency helping D2C Brands, SaaS, Healthcare, Education, Real Estate & Startups scale faster with Meta Ads, Google Ads, AI Marketing and high-converting funnels." />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("scalyze-theme-v2");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+          var root = document.documentElement;
+          if (theme === "dark") {
+            root.classList.add("dark");
+            root.style.backgroundColor = "#060A17";
+            root.style.colorScheme = "dark";
+            var meta = document.getElementById("meta-theme-color");
+            if (meta) meta.setAttribute("content", "#060A17");
+          } else {
+            root.classList.remove("dark");
+            root.style.backgroundColor = "#F7F9FF";
+            root.style.colorScheme = "light";
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

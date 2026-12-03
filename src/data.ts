@@ -5,56 +5,56 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: "service-1",
     title: "Paid Ads Management",
-    description: "Maximize ROI with data-driven ads across Meta, Google, and other platforms.",
+    description: "Maximize ROI with data-driven Meta Ads, Google Ads, and performance acquisition campaigns built for predictable scale.",
     iconName: "Target",
-    color: "#7C3AED", // violet-600
-    bgColor: "bg-purple-50",
-    borderColor: "border-purple-100",
+    color: "#1A4BFF",
+    bgColor: "bg-[#EEF2FF]",
+    borderColor: "border-[#DBE4FF]",
   },
   {
     id: "service-2",
     title: "WhatsApp Automation & API",
-    description: "Automate chats, broadcast updates, and capture leads instantly on WhatsApp.",
+    description: "Automate lead qualification, broadcast updates, and recover abandoned checkouts instantly on WhatsApp Business API.",
     iconName: "MessageSquare",
-    color: "#2563EB", // blue-600
-    bgColor: "bg-blue-50",
-    borderColor: "border-blue-100",
+    color: "#0284C7",
+    bgColor: "bg-sky-50",
+    borderColor: "border-sky-200/70",
   },
   {
     id: "service-3",
     title: "Meta Verified Agency Account",
-    description: "Rent premium agency accounts with unlimited spend, direct line support, and high trust score.",
+    description: "Access high-trust agency ad accounts with uncapped spend limits, faster compliance review, and direct priority support.",
     iconName: "ShieldCheck",
-    color: "#10B981", // emerald-500
-    bgColor: "bg-emerald-50",
-    borderColor: "border-emerald-100",
+    color: "#2563EB",
+    bgColor: "bg-blue-50",
+    borderColor: "border-blue-200/70",
   },
   {
     id: "service-4",
-    title: "Landing Page Optimization",
-    description: "High-converting landing pages designed to drive action.",
+    title: "Landing Page & Funnel Optimization",
+    description: "High-converting landing pages and structured sales funnels engineered to turn paid clicks into qualified revenue.",
     iconName: "Layout",
-    color: "#EA580C", // orange-600
-    bgColor: "bg-orange-50",
-    borderColor: "border-orange-100",
+    color: "#1A4BFF",
+    bgColor: "bg-[#EEF2FF]",
+    borderColor: "border-[#DBE4FF]",
   },
   {
     id: "service-5",
-    title: "E-commerce Management",
-    description: "End-to-end Shopify setup, inventory integration, conversion rate optimization, and complete store management.",
+    title: "E-commerce & Store Scaling",
+    description: "End-to-end Shopify setup, server-side conversion tracking, CRO testing, and full-funnel retention architecture.",
     iconName: "ShoppingCart",
-    color: "#3B82F6", // blue-500
+    color: "#0F4CD6",
     bgColor: "bg-indigo-50",
-    borderColor: "border-indigo-100",
+    borderColor: "border-indigo-200/70",
   },
   {
     id: "service-6",
-    title: "Creative Strategy",
-    description: "Scroll-stopping creatives that attract, engage, and convert.",
+    title: "AI Creative Strategy & Analytics",
+    description: "Scroll-stopping ad creatives backed by live attribution dashboards, hook testing, and continuous performance reporting.",
     iconName: "Lightbulb",
-    color: "#D97706", // amber-600
-    bgColor: "bg-amber-50",
-    borderColor: "border-amber-100",
+    color: "#0284C7",
+    bgColor: "bg-sky-50",
+    borderColor: "border-sky-200/70",
   },
 ];
 
@@ -64,7 +64,7 @@ export const METRICS_DATA: MetricItem[] = [
     value: "100+",
     label: "Brands Scaled",
     iconName: "Award",
-    color: "text-purple-600",
+    color: "text-[#1A4BFF]",
   },
   {
     id: "metric-2",
@@ -78,14 +78,14 @@ export const METRICS_DATA: MetricItem[] = [
     value: "300%",
     label: "Average ROI Delivered",
     iconName: "TrendingUp",
-    color: "text-emerald-600",
+    color: "text-sky-600",
   },
   {
     id: "metric-4",
     value: "98%",
     label: "Client Satisfaction",
     iconName: "Smile",
-    color: "text-amber-600",
+    color: "text-[#1A4BFF]",
   },
 ];
 
@@ -97,7 +97,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     title: "Increase in ROAS",
     subtitle: "With Meta Ads & Creative Strategy",
     image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=600&auto=format&fit=crop",
-    gradient: "from-purple-500/10 to-indigo-500/10",
+    gradient: "from-blue-500/10 to-sky-500/10",
   },
   {
     id: "case-2",
@@ -106,7 +106,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     title: "Growth in Leads",
     subtitle: "Through Google & Meta Ads",
     image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop",
-    gradient: "from-blue-500/10 to-indigo-500/10",
+    gradient: "from-indigo-500/10 to-blue-500/10",
   },
   {
     id: "case-3",
@@ -115,7 +115,7 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     title: "Increase in Signups",
     subtitle: "With Performance Campaigns",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop",
-    gradient: "from-emerald-500/10 to-teal-500/10",
+    gradient: "from-sky-500/10 to-indigo-500/10",
   },
 ];
 

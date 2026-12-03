@@ -1,36 +1,36 @@
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { FAQS_DATA } from "../data";
 
 export default function FAQs() {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>("faq-1");
 
   const toggleFaq = (id: string) => {
     setOpenId(openId === id ? null : id);
   };
 
   return (
-    <section id="faqs" className="py-24 bg-slate-50/30 dark:bg-slate-950/20 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-20 dark:opacity-45 pointer-events-none" />
-
+    <section id="faqs" className="py-16 sm:py-24 bg-[#F7F9FF]/65 dark:bg-[#060A17]/75 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-widest block mb-3">
-            FAQs
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <p className="text-xs font-bold text-[#1A4BFF] dark:text-[#60A5FA] tracking-wide mb-2.5 sm:mb-3">
             Frequently Asked Questions
+          </p>
+          <h2
+            className="font-display text-2xl sm:text-4xl font-extrabold text-[#0D152E] dark:text-white tracking-tight mb-3.5 sm:mb-4"
+            style={{ textWrap: "balance" }}
+          >
+            Everything You Need to Know
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-sans">
-            Got questions? We've got answers. Explore how we structure our workflows and scaling models.
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Explore how we structure onboarding, creative testing, and live attribution reporting.
           </p>
         </div>
 
-        {/* FAQs List Accordion */}
-        <div className="space-y-4">
+        {/* FAQs Accordion */}
+        <div className="space-y-3 sm:space-y-3.5">
           {FAQS_DATA.map((faq, index) => {
             const isOpen = openId === faq.id;
             return (
@@ -38,40 +38,42 @@ export default function FAQs() {
                 key={faq.id}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.35, delay: index * 0.04 }}
+                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? "bg-white dark:bg-slate-900/60 border-violet-100 dark:border-violet-900/30 shadow-md shadow-violet-100/10 dark:shadow-indigo-950/10"
-                    : "bg-white/80 dark:bg-slate-900/30 hover:bg-white dark:hover:bg-slate-900/50 border-slate-100 dark:border-slate-800/40 shadow-xs"
+                    ? "bg-white dark:bg-[#111C3D] border-[#1A4BFF]/40 dark:border-[#60A5FA]/50 shadow-[0_12px_28px_-14px_rgba(26,75,255,0.2)]"
+                    : "bg-white/90 dark:bg-[#0F1834]/85 hover:bg-white dark:hover:bg-[#142044] border-[#E2E8FF] dark:border-slate-800/90"
                 }`}
               >
-                {/* Accordion Toggle Header Button */}
                 <button
                   onClick={() => toggleFaq(faq.id)}
-                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-sans select-none focus:outline-none cursor-pointer"
+                  className="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 select-none focus:outline-none cursor-pointer"
+                  aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-3">
-                    <HelpCircle className={`w-5 h-5 flex-shrink-0 ${isOpen ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400 dark:text-slate-500"}`} />
-                    <span className="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200 tracking-tight">
-                      {faq.question}
-                    </span>
-                  </div>
-                  <div className={`p-1.5 rounded-full transition-transform duration-300 ${isOpen ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rotate-180" : "bg-slate-50 dark:bg-slate-850/50 text-slate-400 dark:text-slate-500"}`}>
+                  <span className="font-semibold text-sm sm:text-base text-[#0D152E] dark:text-slate-100 tracking-tight leading-snug">
+                    {faq.question}
+                  </span>
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
+                      isOpen
+                        ? "bg-[#EEF2FF] dark:bg-[#1A4BFF]/25 text-[#1A4BFF] dark:text-[#60A5FA] rotate-180"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300"
+                    }`}
+                  >
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
 
-                {/* Animated Height Expansion Panel */}
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" }}
+                      transition={{ duration: 0.22, ease: "easeInOut" }}
                     >
-                      <div className="px-6 pb-6 pt-1 border-t border-slate-50 dark:border-slate-800/40 text-sm text-slate-50 dark:text-slate-400 font-sans leading-relaxed">
+                      <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[#EEF2FF] dark:border-slate-800 text-sm text-slate-600 dark:text-slate-200 leading-relaxed">
                         {faq.answer}
                       </div>
                     </motion.div>
@@ -81,7 +83,6 @@ export default function FAQs() {
             );
           })}
         </div>
-
       </div>
     </section>
   );

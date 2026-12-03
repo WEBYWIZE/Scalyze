@@ -1,8 +1,13 @@
-import { Target, ShoppingCart, Zap, Layout, BarChart3, Lightbulb, MessageSquare, ShieldCheck, LucideIcon } from "lucide-react";
+import { Target, ShoppingCart, Zap, Layout, BarChart3, Lightbulb, MessageSquare, ShieldCheck, ArrowUpRight, LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { SERVICES_DATA } from "../data";
 
-// Helper to map icon names to Lucide Icon components
+interface ServicesProps {
+  highlightedServiceId?: string | null;
+  onSelectService?: (id: string | null) => void;
+  onOpenChat: () => void;
+}
+
 const getIcon = (name: string): LucideIcon => {
   switch (name) {
     case "Target":
@@ -22,111 +27,98 @@ const getIcon = (name: string): LucideIcon => {
     case "ShieldCheck":
       return ShieldCheck;
     default:
-      return SparklesIcon;
+      return Target;
   }
 };
 
-const SparklesIcon = (props: any) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-  </svg>
-);
-
-export default function Services() {
+export default function Services({ highlightedServiceId, onSelectService, onOpenChat }: ServicesProps) {
   return (
-    <section id="services" className="py-24 bg-slate-50/50 dark:bg-slate-950/20 relative border-y border-slate-100 dark:border-slate-900/40">
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" />
-
+    <section
+      id="services"
+      className="py-16 sm:py-24 bg-white/80 dark:bg-[#080E20]/82 backdrop-blur-[2px] relative border-b border-[#E6ECFF] dark:border-slate-800/80"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center max-w-3xl mx-auto mb-20"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-3xl mx-auto text-center mb-10 sm:mb-16"
         >
-          <span className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-widest block mb-3">
-            Services
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-5 leading-tight">
-            Performance Marketing <br className="hidden sm:block" /> Solutions That Deliver
+          <p className="text-xs font-bold text-[#1A4BFF] dark:text-[#60A5FA] tracking-wide mb-2.5 sm:mb-3">
+            Core Capabilities
+          </p>
+          <h2
+            className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0D152E] dark:text-white tracking-tight leading-[1.14] sm:leading-[1.12] mb-3.5 sm:mb-4"
+            style={{ textWrap: "balance" }}
+          >
+            Performance Marketing Solutions Built for Scale
           </h2>
-          <p className="text-base text-slate-500 dark:text-slate-400 font-sans leading-relaxed">
-            From strategy to execution, we help brands scale with performance-driven marketing.
+          <p className="text-[15px] sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            From high-intent paid acquisition to conversion rate optimization and WhatsApp automation, every system is engineered around measurable revenue.
           </p>
         </motion.div>
 
         {/* Services Cards Grid */}
-        <motion.div
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                staggerChildren: 0.08
-              }
-            }
-          }}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {SERVICES_DATA.map((service, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
+          {SERVICES_DATA.map((service, idx) => {
             const IconComponent = getIcon(service.iconName);
+            const isHighlighted = highlightedServiceId === service.id;
+            const num = String(idx + 1).padStart(2, "0");
+
             return (
               <motion.div
                 key={service.id}
-                variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  visible: { 
-                    opacity: 1, 
-                    y: 0,
-                    transition: {
-                      duration: 0.5,
-                      ease: "easeOut"
-                    }
-                  }
-                }}
-                whileHover={{ y: -6 }}
-                className="group relative bg-white dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60 p-8 rounded-3xl shadow-sm hover:shadow-xl hover:shadow-slate-100/60 dark:hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col justify-between"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
+                onClick={() => onSelectService?.(isHighlighted ? null : service.id)}
+                className={`group relative rounded-2xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between transition-all duration-200 cursor-pointer ${
+                  isHighlighted
+                    ? "bg-[#F4F7FF] dark:bg-[#142044] border border-[#1A4BFF] dark:border-[#60A5FA] ring-2 ring-[#1A4BFF]/15 dark:ring-[#60A5FA]/20 shadow-[0_14px_34px_-12px_rgba(26,75,255,0.22)]"
+                    : "bg-[#F9FBFF] dark:bg-[#0F1834]/90 hover:bg-white dark:hover:bg-[#142044] border border-[#E4EBFF] dark:border-slate-800/90 hover:border-[#1A4BFF]/45 dark:hover:border-[#60A5FA]/50 hover:shadow-[0_14px_32px_-14px_rgba(26,75,255,0.16)]"
+                }`}
               >
-                {/* Background active color accent */}
-                <div className={`absolute top-0 left-0 w-full h-1.5 rounded-t-3xl transition-opacity duration-300 opacity-0 group-hover:opacity-100 bg-gradient-to-r`} style={{
-                  backgroundImage: `linear-gradient(to right, ${service.color}, #a78bfa)`
-                }} />
-
                 <div>
-                  {/* Icon Frame */}
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 ${service.bgColor} dark:bg-slate-800/40 border ${service.borderColor} dark:border-slate-800/50`} style={{ color: service.color }}>
-                    <IconComponent className="w-7 h-7" />
+                  <div className="flex items-center justify-between mb-5 sm:mb-6">
+                    <div
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center bg-[#EEF2FF] dark:bg-[#1A4BFF]/20 border border-[#DBE4FF] dark:border-[#60A5FA]/30 text-[#1A4BFF] dark:text-[#60A5FA] transition-transform duration-200 group-hover:scale-105"
+                    >
+                      <IconComponent className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-slate-400 dark:text-slate-400 tabular-nums">
+                      {num}.
+                    </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D152E] dark:text-white mb-2 sm:mb-2.5 group-hover:text-[#1A4BFF] dark:group-hover:text-[#60A5FA] transition-colors">
                     {service.title}
                   </h3>
 
-                  {/* Description */}
-                  <p className="text-sm text-slate-500 dark:text-slate-400 font-sans leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
 
-                {/* Subtle indicator arrow */}
-                <div className="mt-8 flex items-center gap-1.5 text-xs font-semibold text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
-                  <span>Learn more</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
+                <div className="mt-5 sm:mt-7 pt-4 sm:pt-5 border-t border-[#E8EEFF] dark:border-slate-800 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenChat();
+                    }}
+                    className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-semibold text-[#1A4BFF] dark:text-[#60A5FA] hover:text-[#143EE0] dark:hover:text-sky-300 transition-colors cursor-pointer"
+                  >
+                    <span>Discuss Strategy</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
                 </div>
               </motion.div>
             );
           })}
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );
